@@ -57,7 +57,7 @@
       font-size: 0.9rem;
       color: #e2e8f0;
       margin-top: 6px;
-      max-width: 560px;
+      max-width: 580px;
       margin-left: auto;
       margin-right: auto;
     }
@@ -245,15 +245,16 @@
 <body>
   <header>
     <h1>Achados & Equipamentos</h1>
-    <p>Programa de Afiliados • Compre direto pelos links oficiais da Shopee, Mercado Livre, Temu e Shein</p>
+    <p>Suplementos, Lácteos, Treinos & Utilidades • Links oficiais do Mercado Livre e parceiros</p>
   </header>
 
   <div class="container">
-    <input type="text" id="busca" class="search-box" placeholder="Buscar kimono, luva, peça de carro..." />
+    <input type="text" id="busca" class="search-box" placeholder="Buscar whey, leite, kimono, luva, peça de carro..." />
 
     <div class="filter-label">Filtrar por Nicho</div>
     <div class="filters" id="filtrosNicho">
       <button class="chip active" data-nicho="Todos">Todos</button>
+      <button class="chip" data-nicho="Suplementos & Lácteos">Suplementos & Lácteos</button>
       <button class="chip" data-nicho="Jiu-Jítsu">Jiu-Jítsu</button>
       <button class="chip" data-nicho="Muay Thai">Muay Thai</button>
       <button class="chip" data-nicho="Carro">Carro</button>
@@ -262,8 +263,8 @@
     <div class="filter-label">Filtrar por Loja</div>
     <div class="filters" id="filtrosLoja">
       <button class="chip active" data-loja="Todas">Todas</button>
-      <button class="chip" data-loja="Shopee">Shopee</button>
       <button class="chip" data-loja="Mercado Livre">Mercado Livre</button>
+      <button class="chip" data-loja="Shopee">Shopee</button>
       <button class="chip" data-loja="Temu">Temu</button>
       <button class="chip" data-loja="Shein">Shein</button>
     </div>
@@ -285,6 +286,78 @@
     // Lojas aceitas: "Shopee", "Mercado Livre", "Temu", "Shein"
     // ============================================================
     const produtos = [
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Whey Protein Adaptogen Science Tasty Gourmet 3w Em Pó Sabor Original X 900g",
+        desc: "Disponível na vitrine oficial do Mercado Livre.",
+        preco: "R$ 198,63",
+        link: "https://meli.la/2Hg62kv"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Daily Whey Protein 800g Growth Supplements",
+        desc: "Disponível na vitrine oficial do Mercado Livre.",
+        preco: "R$ 102,90",
+        link: "https://meli.la/1FP7Uoe"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Suplemento Ensure com Proteína Chocolate 400g",
+        desc: "Disponível na vitrine oficial do Mercado Livre.",
+        preco: "R$ 113,30",
+        link: "https://meli.la/26F1NQG"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Suplemento Ensure com Vitaminas e Proteína Banana Pó 400g",
+        desc: "Disponível na vitrine oficial do Mercado Livre.",
+        preco: "R$ 95,90",
+        link: "https://meli.la/1uLd87B"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Nutra Senior Adulto 50+ Complemento Alimentar 400g",
+        desc: "Disponível na vitrine oficial do Mercado Livre.",
+        preco: "R$ 57,90",
+        link: "https://meli.la/1XhyAoW"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Leite Em Pó Ninho Nestlé Adulto Lata 350g",
+        desc: "Disponível na vitrine oficial do Mercado Livre.",
+        preco: "R$ 44,50",
+        link: "https://meli.la/2Z9oyRm"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Complemento Alimentar Sustagen Kids Chocolate 700g Sachê",
+        desc: "Confira preço e disponibilidade na página oficial do Mercado Livre.",
+        preco: "Consulte na loja",
+        link: "https://www.mercadolivre.com.br/complemento-alimentar-sustagen-kids-chocolate-700g-sache/p/MLB35743545?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3695086681#origin=share&sid=share&wid=MLB3695086681"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Composto Lácteo Ninho Fases 3 800g",
+        desc: "Confira preço e disponibilidade na página oficial do Mercado Livre.",
+        preco: "Consulte na loja",
+        link: "https://www.mercadolivre.com.br/composto-lacteo-ninho-fases-3-800g/p/MLB14908607?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3284351625#origin=share&sid=share&wid=MLB3284351625"
+      },
+      {
+        nicho: "Suplementos & Lácteos",
+        loja: "Mercado Livre",
+        nome: "Composto Lácteo Ninho Fases 3 400g",
+        desc: "Confira preço e disponibilidade na página oficial do Mercado Livre.",
+        preco: "Consulte na loja",
+        link: "https://www.mercadolivre.com.br/composto-lacteo-ninho-fases-3-400g/p/MLB13539926?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3285037469#origin=share&sid=share&wid=MLB3285037469"
+      },
       {
         nicho: "Jiu-Jítsu",
         loja: "Mercado Livre",
