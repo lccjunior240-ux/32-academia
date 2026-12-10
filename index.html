@@ -3,25 +3,23 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>32 Academia — Achados & Equipamentos</title>
+  <title>Achados & Equipamentos — Vitrine Oficial</title>
   <style>
     :root {
-      --bg: #ffffff;
-      --surface: #f8fafc;
-      --navy: #0a192f;
-      --card-border: #e2e8f0;
-      --text: #0f172a;
-      --muted: #475569;
+      --bg: #0b1120;
+      --card: #1e293b;
+      --card-border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --accent: #f59e0b;
+      --accent-text: #0f172a;
       --shopee: #ee4d2d;
       --ml: #ffe600;
-      --ml-text: #0f172a;
+      --ml-text: #1e293b;
       --temu: #fb7701;
-      --shein: #111827;
-      --shein-text: #ffffff;
-      --whatsapp: #16a34a;
-      --whatsapp-soft: #dcfce7;
-      --whatsapp-dark: #14532d;
+      --shein: #ffffff;
+      --shein-text: #0f172a;
+      --whatsapp: #22c55e;
     }
 
     * {
@@ -34,50 +32,39 @@
     body {
       background: var(--bg);
       color: var(--text);
-      padding-bottom: 92px;
+      padding: 16px 14px 90px;
       line-height: 1.4;
-    }
-
-    header {
-      background: var(--navy);
-      color: #ffffff;
-      text-align: center;
-      padding: 22px 16px 24px;
-      border-bottom: 4px solid var(--accent);
-    }
-
-    header h1 {
-      font-size: 1.55rem;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      color: #ffffff;
-    }
-
-    header h1 span {
-      color: var(--accent);
-    }
-
-    header p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
-      margin-top: 6px;
-      max-width: 540px;
-      margin-left: auto;
-      margin-right: auto;
     }
 
     .container {
       max-width: 680px;
       margin: 0 auto;
-      padding: 16px 14px 0;
+    }
+
+    header {
+      text-align: center;
+      padding: 12px 0 18px;
+    }
+
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+    }
+
+    header p {
+      font-size: 0.92rem;
+      color: var(--muted);
+      margin-top: 4px;
     }
 
     .search-box {
       width: 100%;
       padding: 13px 14px;
       border-radius: 12px;
-      border: 1.5px solid var(--card-border);
-      background: var(--surface);
+      border: 1px solid var(--card-border);
+      background: var(--card);
       color: var(--text);
       font-size: 1rem;
       margin-bottom: 14px;
@@ -85,8 +72,7 @@
     }
 
     .search-box:focus {
-      border-color: var(--navy);
-      background: #ffffff;
+      border-color: var(--accent);
     }
 
     .filter-label {
@@ -95,7 +81,7 @@
       letter-spacing: 0.06em;
       color: var(--muted);
       margin: 8px 0 6px;
-      font-weight: 800;
+      font-weight: 700;
     }
 
     .filters {
@@ -111,27 +97,27 @@
     }
 
     .chip {
-      border: 1.5px solid var(--card-border);
-      background: var(--surface);
+      border: 1px solid var(--card-border);
+      background: var(--card);
       color: var(--text);
-      padding: 9px 15px;
+      padding: 9px 14px;
       border-radius: 999px;
       font-size: 0.9rem;
-      font-weight: 700;
+      font-weight: 600;
       white-space: nowrap;
       cursor: pointer;
     }
 
     .chip.active {
-      background: var(--navy);
-      color: #ffffff;
-      border-color: var(--navy);
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: var(--accent);
     }
 
     .grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 14px;
+      gap: 12px;
       margin-top: 16px;
     }
 
@@ -142,15 +128,14 @@
     }
 
     .card {
-      background: #ffffff;
-      border: 1.5px solid var(--card-border);
+      background: var(--card);
+      border: 1px solid var(--card-border);
       border-radius: 14px;
       padding: 15px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
     }
 
     .badges {
@@ -163,8 +148,8 @@
     .badge-nicho {
       font-size: 0.75rem;
       font-weight: 700;
-      color: var(--navy);
-      background: #e2e8f0;
+      color: var(--muted);
+      background: rgba(255, 255, 255, 0.06);
       padding: 4px 9px;
       border-radius: 6px;
     }
@@ -176,15 +161,15 @@
       border-radius: 6px;
     }
 
-    .loja-Shopee { background: var(--shopee); color: #ffffff; }
+    .loja-Shopee { background: var(--shopee); color: #fff; }
     .loja-MercadoLivre { background: var(--ml); color: var(--ml-text); }
-    .loja-Temu { background: var(--temu); color: #ffffff; }
+    .loja-Temu { background: var(--temu); color: #fff; }
     .loja-Shein { background: var(--shein); color: var(--shein-text); }
 
     .card h2 {
-      font-size: 1.06rem;
-      font-weight: 800;
-      color: var(--navy);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .card .desc {
@@ -194,16 +179,10 @@
     }
 
     .price {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
-      color: var(--navy);
-      margin-top: 8px;
-    }
-
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
+      color: var(--accent);
+      margin-top: 6px;
     }
 
     .btn-buy {
@@ -211,25 +190,11 @@
       width: 100%;
       text-align: center;
       text-decoration: none;
-      background: var(--navy);
-      color: #ffffff;
+      background: var(--accent);
+      color: var(--accent-text);
       font-weight: 800;
-      font-size: 0.94rem;
+      font-size: 0.95rem;
       padding: 12px;
-      border-radius: 10px;
-    }
-
-    .btn-whats-item {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--whatsapp-soft);
-      color: var(--whatsapp-dark);
-      border: 1px solid #86efac;
-      font-weight: 700;
-      font-size: 0.86rem;
-      padding: 10px;
       border-radius: 10px;
     }
 
@@ -254,3 +219,177 @@
       transform: translateX(-50%);
       width: calc(100% - 28px);
       max-width: 652px;
+      background: var(--whatsapp);
+      color: #052e16;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      text-align: center;
+      padding: 14px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Achados & Equipamentos</h1>
+      <p>Seleção de ofertas de Jiu-Jítsu, Muay Thai, Carro e Utilidades</p>
+    </header>
+
+    <input type="text" id="busca" class="search-box" placeholder="Buscar kimono, luva, peça de carro..." />
+
+    <div class="filter-label">Filtrar por Nicho</div>
+    <div class="filters" id="filtrosNicho">
+      <button class="chip active" data-nicho="Todos">Todos</button>
+      <button class="chip" data-nicho="Jiu-Jítsu">Jiu-Jítsu</button>
+      <button class="chip" data-nicho="Muay Thai">Muay Thai</button>
+      <button class="chip" data-nicho="Carro">Carro</button>
+    </div>
+
+    <div class="filter-label">Filtrar por Loja</div>
+    <div class="filters" id="filtrosLoja">
+      <button class="chip active" data-loja="Todas">Todas</button>
+      <button class="chip" data-loja="Shopee">Shopee</button>
+      <button class="chip" data-loja="Mercado Livre">Mercado Livre</button>
+      <button class="chip" data-loja="Temu">Temu</button>
+      <button class="chip" data-loja="Shein">Shein</button>
+    </div>
+
+    <div class="grid" id="listaProdutos"></div>
+
+    <p class="disclosure">
+      Como afiliado Shopee, Mercado Livre, Temu e Shein, posso receber comissão por compras qualificadas sem custo extra para você.
+    </p>
+  </div>
+
+  <a class="whats-float" href="https://wa.me/5553991357231?text=Ol%C3%A1!%20Vi%20sua%20vitrine%20e%20procuro%20um%20produto%20espec%C3%ADfico." target="_blank" rel="noopener">
+    Não achou o que procura? Peça o link no WhatsApp
+  </a>
+
+  <script>
+    // ============================================================
+    // EDITE SEUS PRODUTOS E LINKS DE AFILIADO AQUI EMBAIXO
+    // Lojas aceitas: "Shopee", "Mercado Livre", "Temu", "Shein"
+    // ============================================================
+    const produtos = [
+      {
+        nicho: "Jiu-Jítsu",
+        loja: "Shopee",
+        nome: "Kimono Trançado Reforçado",
+        desc: "Ideal para treino diário e competição.",
+        preco: "R$ 249,90",
+        link: "https://shopee.com.br"
+      },
+      {
+        nicho: "Jiu-Jítsu",
+        loja: "Shein",
+        nome: "Rash Guard Compressão Treino",
+        desc: "Tecido leve e resistente para No-Gi e por baixo do kimono.",
+        preco: "R$ 69,90",
+        link: "https://br.shein.com"
+      },
+      {
+        nicho: "Muay Thai",
+        loja: "Mercado Livre",
+        nome: "Luva de Boxe e Muay Thai 14oz",
+        desc: "Proteção reforçada no punho para saco e sparring.",
+        preco: "R$ 139,00",
+        link: "https://www.mercadolivre.com.br"
+      },
+      {
+        nicho: "Muay Thai",
+        loja: "Temu",
+        nome: "Bandagem Elástica 4m + Protetor Bucal",
+        desc: "Kit essencial de proteção para mãos e arcada.",
+        preco: "R$ 34,90",
+        link: "https://www.temu.com/br"
+      },
+      {
+        nicho: "Carro",
+        loja: "Mercado Livre",
+        nome: "Kit Palhetas Limpador Para-brisa",
+        desc: "Encaixe universal em silicone silencioso.",
+        preco: "R$ 48,90",
+        link: "https://www.mercadolivre.com.br"
+      },
+      {
+        nicho: "Carro",
+        loja: "Temu",
+        nome: "Kit Ferramentas e Chaves Automotivas",
+        desc: "Estojo compacto para manutenção rápida no carro.",
+        preco: "R$ 79,90",
+        link: "https://www.temu.com/br"
+      }
+    ];
+
+    let nichoAtivo = "Todos";
+    let lojaAtiva = "Todas";
+    let termoBusca = "";
+
+    const grid = document.getElementById("listaProdutos");
+    const inputBusca = document.getElementById("busca");
+
+    function renderizar() {
+      const filtrados = produtos.filter(p => {
+        const okNicho = nichoAtivo === "Todos" || p.nicho === nichoAtivo;
+        const okLoja = lojaAtiva === "Todas" || p.loja === lojaAtiva;
+        const texto = (p.nome + " " + p.desc + " " + p.nicho + " " + p.loja).toLowerCase();
+        const okBusca = texto.includes(termoBusca.toLowerCase());
+        return okNicho && okLoja && okBusca;
+      });
+
+      if (filtrados.length === 0) {
+        grid.innerHTML = `<div class="empty">Nenhum produto encontrado com esse filtro.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtrados.map(p => {
+        const classeLoja = "loja-" + p.loja.replace(/\s+/g, "");
+        return `
+          <article class="card">
+            <div>
+              <div class="badges">
+                <span class="badge-nicho">${p.nicho}</span>
+                <span class="badge-loja ${classeLoja}">${p.loja}</span>
+              </div>
+              <h2 style="margin-top:10px;">${p.nome}</h2>
+              <p class="desc">${p.desc}</p>
+              <div class="price">${p.preco}</div>
+            </div>
+            <a class="btn-buy" href="${p.link}" target="_blank" rel="noopener sponsored">
+              Comprar na ${p.loja}
+            </a>
+          </article>
+        `;
+      }).join("");
+    }
+
+    document.querySelectorAll("#filtrosNicho .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filtrosNicho .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        nichoAtivo = btn.dataset.nicho;
+        renderizar();
+      });
+    });
+
+    document.querySelectorAll("#filtrosLoja .chip").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#filtrosLoja .chip").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        lojaAtiva = btn.dataset.loja;
+        renderizar();
+      });
+    });
+
+    inputBusca.addEventListener("input", (e) => {
+      termoBusca = e.target.value;
+      renderizar();
+    });
+
+    renderizar();
+  </script>
+</body>
+</html>
