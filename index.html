@@ -124,11 +124,36 @@
       border-color: var(--navy);
     }
 
+    .secao-bloco {
+      margin-top: 24px;
+    }
+
+    .secao-titulo {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--navy);
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .secao-qtd {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--card-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
     .grid {
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-top: 16px;
     }
 
     @media (min-width: 520px) {
@@ -157,7 +182,7 @@
     }
 
     .badge-nicho {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       color: var(--navy);
       background: #e2e8f0;
@@ -166,7 +191,7 @@
     }
 
     .badge-loja {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 800;
       padding: 4px 9px;
       border-radius: 6px;
@@ -178,19 +203,19 @@
     .loja-Shein { background: var(--shein); color: var(--shein-text); }
 
     .card h2 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 700;
       color: var(--text);
     }
 
     .card .desc {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: var(--muted);
       margin-top: 4px;
     }
 
     .price {
-      font-size: 1.2rem;
+      font-size: 1.18rem;
       font-weight: 800;
       color: var(--navy);
       margin-top: 6px;
@@ -213,14 +238,13 @@
       text-align: center;
       color: var(--muted);
       padding: 32px 12px;
-      grid-column: 1 / -1;
     }
 
     .disclosure {
       text-align: center;
       font-size: 0.76rem;
       color: var(--muted);
-      margin-top: 24px;
+      margin-top: 28px;
     }
 
     .whats-float {
@@ -245,19 +269,19 @@
 <body>
   <header>
     <h1>Achados & Equipamentos</h1>
-    <p>Suplementos, Lácteos, Treinos & Utilidades • Links oficiais do Mercado Livre e parceiros</p>
+    <p>Ferramentas, Vitaminas, Fórmulas, Roupas & Utilidades • Links oficiais Mercado Livre, Shopee e parceiros</p>
   </header>
 
   <div class="container">
-    <input type="text" id="busca" class="search-box" placeholder="Buscar whey, leite, kimono, luva, peça de carro..." />
+    <input type="text" id="busca" class="search-box" placeholder="Buscar ferramenta, chave, whey, leite, kimono, camiseta..." />
 
-    <div class="filter-label">Filtrar por Nicho</div>
+    <div class="filter-label">Filtrar por Seção</div>
     <div class="filters" id="filtrosNicho">
       <button class="chip active" data-nicho="Todos">Todos</button>
-      <button class="chip" data-nicho="Suplementos & Lácteos">Suplementos & Lácteos</button>
-      <button class="chip" data-nicho="Jiu-Jítsu">Jiu-Jítsu</button>
-      <button class="chip" data-nicho="Muay Thai">Muay Thai</button>
-      <button class="chip" data-nicho="Carro">Carro</button>
+      <button class="chip" data-nicho="Ferramentas & Máquinas">Ferramentas & Máquinas</button>
+      <button class="chip" data-nicho="Vitaminas, Proteínas & Fórmulas">Vitaminas & Fórmulas</button>
+      <button class="chip" data-nicho="Roupas, Kimonos & Treino">Roupas & Treino</button>
+      <button class="chip" data-nicho="Utilidades & Lazer">Utilidades & Lazer</button>
     </div>
 
     <div class="filter-label">Filtrar por Loja</div>
@@ -269,7 +293,7 @@
       <button class="chip" data-loja="Shein">Shein</button>
     </div>
 
-    <div class="grid" id="listaProdutos"></div>
+    <div id="listaProdutos"></div>
 
     <p class="disclosure">
       Como afiliado Shopee, Mercado Livre, Temu e Shein, posso receber comissão por compras qualificadas sem custo extra para você.
@@ -281,239 +305,61 @@
   </a>
 
   <script>
+    // Ordem das seções na vitrine
+    const ordemSecoes = [
+      "Ferramentas & Máquinas",
+      "Vitaminas, Proteínas & Fórmulas",
+      "Roupas, Kimonos & Treino",
+      "Utilidades & Lazer"
+    ];
+
     // ============================================================
     // EDITE SEUS PRODUTOS E LINKS DE AFILIADO AQUI EMBAIXO
     // Lojas aceitas: "Shopee", "Mercado Livre", "Temu", "Shein"
     // ============================================================
     const produtos = [
+      // --- SEÇÃO 1: FERRAMENTAS & MÁQUINAS ---
       {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Whey Protein Adaptogen Science Tasty Gourmet 3w Em Pó Sabor Original X 900g",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 198,63",
-        link: "https://meli.la/2Hg62kv"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Daily Whey Protein 800g Growth Supplements",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 102,90",
-        link: "https://meli.la/1FP7Uoe"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Suplemento Ensure com Proteína Chocolate 400g",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 113,30",
-        link: "https://meli.la/26F1NQG"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Suplemento Ensure com Vitaminas e Proteína Banana Pó 400g",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 95,90",
-        link: "https://meli.la/1uLd87B"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Nutra Senior Adulto 50+ Complemento Alimentar 400g",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 57,90",
-        link: "https://meli.la/1XhyAoW"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Leite Em Pó Ninho Nestlé Adulto Lata 350g",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 44,50",
-        link: "https://meli.la/2Z9oyRm"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Complemento Alimentar Sustagen Kids Chocolate 700g Sachê",
-        desc: "Confira preço e disponibilidade na página oficial do Mercado Livre.",
-        preco: "Consulte na loja",
-        link: "https://www.mercadolivre.com.br/complemento-alimentar-sustagen-kids-chocolate-700g-sache/p/MLB35743545?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3695086681#origin=share&sid=share&wid=MLB3695086681"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Composto Lácteo Ninho Fases 3 800g",
-        desc: "Confira preço e disponibilidade na página oficial do Mercado Livre.",
-        preco: "Consulte na loja",
-        link: "https://www.mercadolivre.com.br/composto-lacteo-ninho-fases-3-800g/p/MLB14908607?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3284351625#origin=share&sid=share&wid=MLB3284351625"
-      },
-      {
-        nicho: "Suplementos & Lácteos",
-        loja: "Mercado Livre",
-        nome: "Composto Lácteo Ninho Fases 3 400g",
-        desc: "Confira preço e disponibilidade na página oficial do Mercado Livre.",
-        preco: "Consulte na loja",
-        link: "https://www.mercadolivre.com.br/composto-lacteo-ninho-fases-3-400g/p/MLB13539926?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3285037469#origin=share&sid=share&wid=MLB3285037469"
-      },
-      {
-        nicho: "Jiu-Jítsu",
-        loja: "Mercado Livre",
-        nome: "Kimono De Jiu-jitsu/jiujitsu Adulto Trançado",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 290,79",
-        link: "https://meli.la/1ZsLidb"
-      },
-      {
-        nicho: "Muay Thai",
-        loja: "Mercado Livre",
-        nome: "Kit 4 Shorts 2 Em 1 Duplo Dryfit Masculino Compressão Térmic",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 88,34",
-        link: "https://meli.la/143JvtU"
-      },
-      {
-        nicho: "Muay Thai",
-        loja: "Mercado Livre",
-        nome: "Kit 4 Camisetas Masculina Dry Fit Ultra Leve Academia",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 73,00",
-        link: "https://meli.la/32Pa8LV"
-      },
-      {
-        nicho: "Muay Thai",
-        loja: "Mercado Livre",
-        nome: "Mochila Saco Impermeável Esportiva Academia Praia Sacochila",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 34,90",
-        link: "https://meli.la/2BbFwHH"
-      },
-      {
-        nicho: "Carro",
-        loja: "Mercado Livre",
-        nome: "Kit 3 Camisetas Masculina Pv Malha Fria Camisa Básica",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 52,79",
-        link: "https://meli.la/2DGbMSp"
-      },
-      {
-        nicho: "Carro",
-        loja: "Mercado Livre",
-        nome: "Kit 5 Cuecas Masculinas Dry Fit Lisas Variadas Microfibra",
-        desc: "Disponível na vitrine oficial do Mercado Livre.",
-        preco: "R$ 54,15",
-        link: "https://meli.la/31GD8Pj"
-      },
-      {
-        nicho: "Carro",
+        nicho: "Ferramentas & Máquinas",
         loja: "Shopee",
         nome: "Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta",
-        desc: "Disponível na loja oficial da Shopee.",
+        desc: "Parafusadeira e furadeira sem fio 25V com bateria e maleta.",
         preco: "R$ 95,99",
         link: "https://s.shopee.com.br/9fN7OrMxDd?share_channel_code=1"
       },
       {
-        nicho: "Suplementos & Lácteos",
+        nicho: "Ferramentas & Máquinas",
         loja: "Shopee",
-        nome: "Protetor Solar Facial com Cor Toque Seco FPS 50 Alta Proteção Efeito Natural Sunless Envio Imediato",
-        desc: "Disponível na loja oficial da Shopee.",
-        preco: "R$ 32,99 - R$ 36,99",
-        link: "https://s.shopee.com.br/9pgYlSOa1E?share_channel_code=1"
+        nome: "Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Reversível Com Maleta",
+        desc: "Jogo completo de soquetes e catraca reversível com maleta organizadora.",
+        preco: "R$ 25,69",
+        link: "https://s.shopee.com.br/9pgYqSVPst?share_channel_code=1"
       },
       {
-        nicho: "Suplementos & Lácteos",
+        nicho: "Ferramentas & Máquinas",
         loja: "Shopee",
-        nome: "Kit Protetor Solar 50 FPS 200 ml + Protetor Solar 50 FPS 100 ml - Nivea Sun",
-        desc: "Disponível na loja oficial da Shopee.",
-        preco: "R$ 64,00",
-        link: "https://s.shopee.com.br/1Li0dvWRo8?share_channel_code=1"
+        nome: "Kit de Ferramentas 37-94 Peças Profissional Jogo Chave Combinada Soquetes e Catraca Grande",
+        desc: "Maleta profissional com chaves combinadas, soquetes e catraca.",
+        preco: "R$ 59,99 - R$ 195,98",
+        link: "https://s.shopee.com.br/LpTXN0gt5?share_channel_code=1"
       },
       {
-        nicho: "Carro",
+        nicho: "Ferramentas & Máquinas",
         loja: "Shopee",
-        nome: "Caixa Térmica 32 Litros Cabe 45 Latas Air Flow Alta Qualidade Escolha Sua Cor - Termolar Original",
-        desc: "Disponível na loja oficial da Shopee.",
-        preco: "R$ 129,99",
-        link: "https://s.shopee.com.br/7VIe1Uo9uF?share_channel_code=1"
+        nome: "Jogo de Brocas, Bits e Buchas c/ 300 Peças p/ Concreto, Madeira e Metal + Maleta MTX 725779",
+        desc: "Kit completo MTX com 300 peças para concreto, madeira e metal.",
+        preco: "R$ 42,90",
+        link: "https://s.shopee.com.br/40iltwd5jb?share_channel_code=1"
       },
       {
-        nicho: "Carro",
+        nicho: "Ferramentas & Máquinas",
         loja: "Shopee",
-        nome: "Caixa Termica Mor Cooler Para Gelo Bebidas Praia Vários Tamanhos Oferta Mor",
-        desc: "Disponível na loja oficial da Shopee.",
-        preco: "R$ 49,90 - R$ 134,90",
-        link: "https://s.shopee.com.br/5VXZdv6Tib?share_channel_code=1"
-      }
-    ];
-
-    let nichoAtivo = "Todos";
-    let lojaAtiva = "Todas";
-    let termoBusca = "";
-
-    const grid = document.getElementById("listaProdutos");
-    const inputBusca = document.getElementById("busca");
-
-    function renderizar() {
-      const filtrados = produtos.filter(p => {
-        const okNicho = nichoAtivo === "Todos" || p.nicho === nichoAtivo;
-        const okLoja = lojaAtiva === "Todas" || p.loja === lojaAtiva;
-        const texto = (p.nome + " " + p.desc + " " + p.nicho + " " + p.loja).toLowerCase();
-        const okBusca = texto.includes(termoBusca.toLowerCase());
-        return okNicho && okLoja && okBusca;
-      });
-
-      if (filtrados.length === 0) {
-        grid.innerHTML = `<div class="empty">Nenhum produto encontrado com esse filtro.</div>`;
-        return;
-      }
-
-      grid.innerHTML = filtrados.map(p => {
-        const classeLoja = "loja-" + p.loja.replace(/\s+/g, "");
-        return `
-          <article class="card">
-            <div>
-              <div class="badges">
-                <span class="badge-nicho">${p.nicho}</span>
-                <span class="badge-loja ${classeLoja}">${p.loja}</span>
-              </div>
-              <h2 style="margin-top:10px;">${p.nome}</h2>
-              <p class="desc">${p.desc}</p>
-              <div class="price">${p.preco}</div>
-            </div>
-            <a class="btn-buy" href="${p.link}" target="_blank" rel="noopener sponsored">
-              Comprar na ${p.loja}
-            </a>
-          </article>
-        `;
-      }).join("");
-    }
-
-    document.querySelectorAll("#filtrosNicho .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#filtrosNicho .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        nichoAtivo = btn.dataset.nicho;
-        renderizar();
-      });
-    });
-
-    document.querySelectorAll("#filtrosLoja .chip").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#filtrosLoja .chip").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        lojaAtiva = btn.dataset.loja;
-        renderizar();
-      });
-    });
-
-    inputBusca.addEventListener("input", (e) => {
-      termoBusca = e.target.value;
-      renderizar();
-    });
-
-    renderizar();
-  </script>
-</body>
-</html>
+        nome: "Jogo De Bits Para Parafusadeira Aço Com 98 Peças Magnético",
+        desc: "Estojo com 98 ponteiras/bits magnéticos em aço para parafusadeira.",
+        preco: "R$ 44,99",
+        link: "https://s.shopee.com.br/907Rr15Hlj?share_channel_code=1"
+      },
+      {
+        nicho: "Ferramentas & Máquinas",
+        loja: "Shopee",
+        nome: "Kit
