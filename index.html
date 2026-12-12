@@ -5,456 +5,122 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Links de Compras — Vitrine Oficial</title>
   <style>
-    :root {
-      --bg: #eef2f6;
-      --surface: #ffffff;
-      --header-bg: #ffe600;
-      --navy: #0f172a;
-      --card: #ffffff;
-      --card-border: #dce3ec;
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --shopee: #ee4d2d;
-      --ml: #ffe600;
-      --ml-text: #0f172a;
-      --temu: #fb7701;
-      --shein: #111827;
-      --shein-text: #ffffff;
-      --amazon: #232f3e;
-      --amazon-text: #ff9900;
-      --whatsapp: #22c55e;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 0 0 110px;
-      line-height: 1.4;
-    }
-
-    header {
-      background: linear-gradient(180deg, #ffe600 0%, #ffd900 100%);
-      color: var(--navy);
-      text-align: center;
-      padding: 22px 16px 24px;
-      border-bottom: 4px solid var(--navy);
-      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    }
-
-    .header-tag {
-      display: inline-block;
-      background: var(--navy);
-      color: #ffe600;
-      font-size: 0.72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      padding: 4px 12px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-    }
-
-    header h1 {
-      font-size: 1.7rem;
-      font-weight: 900;
-      letter-spacing: -0.02em;
-      color: var(--navy);
-    }
-
-    header p {
-      font-size: 0.92rem;
-      color: #1e293b;
-      font-weight: 700;
-      margin-top: 5px;
-      max-width: 580px;
-      margin-left: auto;
-      margin-right: auto;
-    }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 16px 14px 0;
-    }
-
-    .search-wrap {
-      position: relative;
-      margin-bottom: 14px;
-    }
-
-    .search-box {
-      width: 100%;
-      padding: 14px 74px 14px 16px;
-      border-radius: 12px;
-      border: 2px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text);
-      font-size: 1rem;
-      outline: none;
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.06);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
-    }
-
-    .search-box:focus {
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(255, 230, 0, 0.45);
-    }
-
-    .clear-btn {
-      position: absolute;
-      right: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      border: none;
-      background: #e2e8f0;
-      color: #0f172a;
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      cursor: pointer;
-      display: none;
-    }
-
-    .clear-btn.visible {
-      display: block;
-    }
-
-    .filter-label {
-      font-size: 0.76rem;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: #475569;
-      margin: 10px 0 6px;
-      font-weight: 800;
-    }
-
-    .filters {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 6px;
-      scrollbar-width: none;
-    }
-
-    .filters::-webkit-scrollbar {
-      display: none;
-    }
-
-    .chip {
-      border: 1.5px solid #cbd5e1;
-      background: #ffffff;
-      color: var(--text);
-      padding: 9px 15px;
-      border-radius: 999px;
-      font-size: 0.88rem;
-      font-weight: 700;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: all 0.15s ease;
-    }
-
-    .chip.active {
-      background: var(--navy);
-      color: #ffe600;
-      border-color: var(--navy);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
-    }
-
-    .secao-bloco {
-      margin-top: 24px;
-    }
-
-    .secao-titulo {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy);
-      background: #ffffff;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border-left: 6px solid var(--header-bg);
-      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
-      margin-bottom: 12px;
-    }
-
-    .secao-qtd {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--navy);
-      background: #fef08a;
-      border: 1px solid #facc15;
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    @media (min-width: 520px) {
-      .grid {
-        grid-template-columns: 1fr 1fr;
-      }
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
-    }
-
-    .badges {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .badge-nicho {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: #334155;
-      background: #f1f5f9;
-      padding: 4px 9px;
-      border-radius: 6px;
-    }
-
-    .badge-loja {
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 6px;
-      letter-spacing: 0.02em;
-    }
-
-    .loja-Shopee { background: var(--shopee); color: #fff; }
-    .loja-MercadoLivre { background: var(--ml); color: var(--ml-text); border: 1px solid #eab308; }
-    .loja-Temu { background: var(--temu); color: #fff; }
-    .loja-Shein { background: var(--shein); color: var(--shein-text); }
-    .loja-Amazon { background: var(--amazon); color: var(--amazon-text); }
-
-    .card h2 {
-      font-size: 1.03rem;
-      font-weight: 800;
-      color: #0f172a;
-      line-height: 1.32;
-    }
-
-    .card .desc {
-      font-size: 0.85rem;
-      color: var(--muted);
-      margin-top: 5px;
-    }
-
-    .price-box {
-      margin-top: 10px;
-      padding-top: 8px;
-      border-top: 1px dashed #e2e8f0;
-    }
-
-    .price-label {
-      display: block;
-      font-size: 0.7rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      color: #64748b;
-      letter-spacing: 0.04em;
-    }
-
-    .price {
-      font-size: 1.32rem;
-      font-weight: 900;
-      color: #0f172a;
-    }
-
-    .btn-buy {
-      display: block;
-      width: 100%;
-      text-align: center;
-      text-decoration: none;
-      background: var(--accent);
-      color: #ffffff;
-      font-weight: 800;
-      font-size: 0.95rem;
-      padding: 13px 12px;
-      border-radius: 10px;
-      box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28);
-      transition: background 0.15s ease, transform 0.1s ease;
-    }
-
-    .btn-buy:hover {
-      background: var(--accent-hover);
-    }
-
-    .btn-buy:active {
-      transform: scale(0.99);
-    }
-
-    .empty {
-      text-align: center;
-      color: var(--muted);
-      background: #ffffff;
-      border-radius: 12px;
-      padding: 32px 12px;
-      margin-top: 16px;
-      font-weight: 600;
-    }
-
-    .disclosure {
-      text-align: center;
-      font-size: 0.76rem;
-      color: #475569;
-      margin-top: 28px;
-      padding: 0 8px;
-    }
-
-    .whats-float {
-      position: fixed;
-      bottom: 14px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: calc(100% - 28px);
-      max-width: 652px;
-      background: var(--whatsapp);
-      color: #052e16;
-      text-decoration: none;
-      font-weight: 800;
-      font-size: 0.95rem;
-      text-align: center;
-      padding: 14px;
-      border-radius: 12px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.25);
-      z-index: 50;
-    }
+    :root{--bg:#eef2f6;--header:#ffe600;--navy:#0f172a;--card:#fff;--border:#dce3ec;--muted:#475569;--blue:#2563eb;--shopee:#ee4d2d;--temu:#fb7701;--shein:#111827;--amazon:#232f3e;--whats:#22c55e}
+    *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,sans-serif}
+    body{background:var(--bg);color:var(--navy);padding-bottom:100px;line-height:1.4}
+    header{background:var(--header);text-align:center;padding:20px 16px;border-bottom:4px solid var(--navy)}
+    .tag{display:inline-block;background:var(--navy);color:var(--header);font-size:.72rem;font-weight:800;padding:3px 10px;border-radius:99px;margin-bottom:6px;text-transform:uppercase}
+    header h1{font-size:1.65rem;font-weight:900}
+    header p{font-size:.9rem;font-weight:700;margin-top:4px}
+    .wrap{max-width:680px;margin:0 auto;padding:14px}
+    .search-box{position:relative;margin-bottom:12px}
+    input{width:100%;padding:13px 70px 13px 14px;border-radius:10px;border:2px solid #cbd5e1;font-size:1rem;outline:none}
+    input:focus{border-color:var(--navy)}
+    .clear{position:absolute;right:10px;top:50%;transform:translateY(-50%);border:0;background:#e2e8f0;padding:5px 9px;border-radius:6px;font-weight:700;font-size:.78rem;display:none;cursor:pointer}
+    .clear.show{display:block}
+    .lbl{font-size:.75rem;font-weight:800;text-transform:uppercase;color:var(--muted);margin:10px 0 6px}
+    .filters{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;scrollbar-width:none}
+    .filters::-webkit-scrollbar{display:none}
+    .chip{border:1.5px solid #cbd5e1;background:#fff;color:var(--navy);padding:8px 14px;border-radius:99px;font-size:.86rem;font-weight:700;white-space:nowrap;cursor:pointer}
+    .chip.active{background:var(--navy);color:var(--header);border-color:var(--navy)}
+    .sec{margin-top:22px}
+    .sec-head{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:10px 14px;border-radius:10px;border-left:6px solid var(--header);font-weight:800;font-size:1.1rem;margin-bottom:10px}
+    .qtd{font-size:.76rem;background:#fef08a;padding:2px 9px;border-radius:99px}
+    .grid{display:grid;grid-template-columns:1fr;gap:12px}
+    @media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
+    .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .badges{display:flex;justify-content:space-between;gap:6px;align-items:center}
+    .bn{font-size:.72rem;font-weight:700;background:#f1f5f9;padding:3px 8px;border-radius:6px}
+    .bl{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:6px}
+    .Shopee{background:var(--shopee);color:#fff}
+    .MercadoLivre{background:var(--header);color:var(--navy);border:1px solid #eab308}
+    .Temu{background:var(--temu);color:#fff}
+    .Shein{background:var(--shein);color:#fff}
+    .Amazon{background:var(--amazon);color:#ff9900}
+    .card h2{font-size:1rem;font-weight:800;margin-top:8px}
+    .desc{font-size:.84rem;color:var(--muted);margin-top:4px}
+    .price{font-size:1.25rem;font-weight:900;margin-top:8px;padding-top:8px;border-top:1px dashed #e2e8f0}
+    .btn{display:block;text-align:center;text-decoration:none;background:var(--blue);color:#fff;font-weight:800;font-size:.92rem;padding:12px;border-radius:8px}
+    .empty{text-align:center;background:#fff;padding:28px 12px;border-radius:12px;color:var(--muted);font-weight:600;margin-top:14px}
+    .disc{text-align:center;font-size:.75rem;color:var(--muted);margin-top:24px}
+    .whats{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);width:calc(100% - 28px);max-width:652px;background:var(--whats);color:#052e16;text-decoration:none;font-weight:800;font-size:.92rem;text-align:center;padding:13px;border-radius:12px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
   </style>
 </head>
 <body>
   <header>
-    <span class="header-tag">Vitrine Oficial • Links Verificados</span>
+    <span class="tag">Vitrine Oficial • Links Verificados</span>
     <h1>Links de Compras</h1>
     <p>Mercado Livre, Shopee, Shein, Temu e Amazon</p>
   </header>
 
-  <div class="container">
-    <div class="search-wrap">
-      <input type="text" id="busca" class="search-box" placeholder="Buscar ferramenta, tenda, colchão, whey, kimono..." autocomplete="off" />
-      <button type="button" id="limparBusca" class="clear-btn">Limpar</button>
+  <div class="wrap">
+    <div class="search-box">
+      <input type="text" id="busca" placeholder="Buscar ferramenta, tenda, colchão, whey, kimono..." autocomplete="off" />
+      <button type="button" id="limpar" class="clear">Limpar</button>
     </div>
 
-    <div class="filter-label">Filtrar por Seção</div>
-    <div class="filters" id="filtrosNicho">
-      <button class="chip active" data-nicho="Todos">Todos</button>
-      <button class="chip" data-nicho="Ferramentas & Máquinas">Ferramentas & Máquinas</button>
-      <button class="chip" data-nicho="Vitaminas, Proteínas & Fórmulas">Vitaminas & Fórmulas</button>
-      <button class="chip" data-nicho="Roupas, Kimonos & Treino">Roupas & Treino</button>
-      <button class="chip" data-nicho="Utilidades & Lazer">Utilidades & Lazer</button>
+    <div class="lbl">Filtrar por Seção</div>
+    <div class="filters" id="fNicho">
+      <button class="chip active" data-v="Todos">Todos</button>
+      <button class="chip" data-v="Ferramentas & Máquinas">Ferramentas & Máquinas</button>
+      <button class="chip" data-v="Vitaminas, Proteínas & Fórmulas">Vitaminas & Fórmulas</button>
+      <button class="chip" data-v="Roupas, Kimonos & Treino">Roupas & Treino</button>
+      <button class="chip" data-v="Utilidades & Lazer">Utilidades & Lazer</button>
     </div>
 
-    <div class="filter-label">Filtrar por Loja</div>
-    <div class="filters" id="filtrosLoja">
-      <button class="chip active" data-loja="Todas">Todas</button>
-      <button class="chip" data-loja="Mercado Livre">Mercado Livre</button>
-      <button class="chip" data-loja="Shopee">Shopee</button>
-      <button class="chip" data-loja="Shein">Shein</button>
-      <button class="chip" data-loja="Temu">Temu</button>
-      <button class="chip" data-loja="Amazon">Amazon</button>
+    <div class="lbl">Filtrar por Loja</div>
+    <div class="filters" id="fLoja">
+      <button class="chip active" data-v="Todas">Todas</button>
+      <button class="chip" data-v="Mercado Livre">Mercado Livre</button>
+      <button class="chip" data-v="Shopee">Shopee</button>
+      <button class="chip" data-v="Shein">Shein</button>
+      <button class="chip" data-v="Temu">Temu</button>
+      <button class="chip" data-v="Amazon">Amazon</button>
     </div>
 
-    <div id="listaProdutos"></div>
+    <div id="lista"></div>
 
-    <p class="disclosure">
-      Como afiliado Mercado Livre, Shopee, Shein, Temu e Amazon, posso receber comissão por compras qualificadas sem custo extra para você.
-    </p>
+    <p class="disc">Como afiliado Mercado Livre, Shopee, Shein, Temu e Amazon, posso receber comissão por compras qualificadas sem custo extra para você.</p>
   </div>
 
-  <a class="whats-float" href="https://wa.me/5553991357231?text=Ol%C3%A1!%20Vi%20sua%20vitrine%20e%20procuro%20um%20produto%20espec%C3%ADfico." target="_blank" rel="noopener">
-    Não achou o que procura? Peça o link no WhatsApp
-  </a>
+  <a class="whats" href="https://wa.me/5553991357231?text=Ol%C3%A1!%20Vi%20sua%20vitrine%20e%20procuro%20um%20produto%20espec%C3%ADfico." target="_blank" rel="noopener">Não achou o que procura? Peça o link no WhatsApp</a>
 
   <script>
-    const ordemSecoes = [
-      "Ferramentas & Máquinas",
-      "Vitaminas, Proteínas & Fórmulas",
-      "Roupas, Kimonos & Treino",
-      "Utilidades & Lazer"
-    ];
-
-    const produtos = [
-      // === FERRAMENTAS & MÁQUINAS ===
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Profissional Kit Completo com Maleta",
-        desc: "Parafusadeira e furadeira sem fio 25V com bateria e maleta.",
-        preco: "R$ 95,99",
-        link: "https://s.shopee.com.br/9fN7OrMxDd?share_channel_code=1"
-      },
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Reversível Com Maleta",
-        desc: "Jogo completo de soquetes e catraca reversível com maleta organizadora.",
-        preco: "R$ 25,69",
-        link: "https://s.shopee.com.br/9pgYqSVPst?share_channel_code=1"
-      },
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Kit de Ferramentas 37-94 Peças Profissional Jogo Chave Combinada Soquetes e Catraca Grande",
-        desc: "Maleta profissional com chaves combinadas, soquetes e catraca.",
-        preco: "R$ 59,99 - R$ 195,98",
-        link: "https://s.shopee.com.br/LpTXN0gt5?share_channel_code=1"
-      },
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Jogo de Brocas, Bits e Buchas c/ 300 Peças p/ Concreto, Madeira e Metal + Maleta MTX 725779",
-        desc: "Kit completo MTX com 300 peças para concreto, madeira e metal.",
-        preco: "R$ 42,90",
-        link: "https://s.shopee.com.br/40iltwd5jb?share_channel_code=1"
-      },
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Jogo De Bits Para Parafusadeira Aço Com 98 Peças Magnético",
-        desc: "Estojo com 98 ponteiras/bits magnéticos em aço para parafusadeira.",
-        preco: "R$ 44,99",
-        link: "https://s.shopee.com.br/907Rr15Hlj?share_channel_code=1"
-      },
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Kit Jogo Bits Soquete 9/14 Peças Canhão para Parafusadeira Furadeira 5 a 13mm",
-        desc: "Soquetes canhão magnéticos de 5mm a 13mm para parafusadeira.",
-        preco: "R$ 12,50 - R$ 17,68",
-        link: "https://s.shopee.com.br/3qPLhZWxFk?share_channel_code=1"
-      },
-      {
-        nicho: "Ferramentas & Máquinas",
-        loja: "Shopee",
-        nome: "Jogo Chave Combinada Boca Estrela 12 Peças Profissional Aço Carbono",
-        desc: "Kit com 12 chaves combinadas boca e estrela em aço carbono.",
-        preco: "R$ 44,99 - R$ 49,99",
-        link: "https://s.shopee.com.br/9fN8eejrFk?share_channel_code=1"
-      },
-      {
+    const SECOES = ["Ferramentas & Máquinas","Vitaminas, Proteínas & Fórmulas","Roupas, Kimonos & Treino","Utilidades & Lazer"];
+    const PRODUTOS = [
+      ["Ferramentas & Máquinas","Shopee","Parafusadeira Furadeira 1X Bateria 25V Nakasaki Sem Fio Kit Maleta","Parafusadeira e furadeira sem fio 25V com bateria e maleta.","R$ 95,99","https://s.shopee.com.br/9fN7OrMxDd?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Kit De Ferramentas 46 Peças Jogo De Soquetes Chave Catraca Com Maleta","Jogo completo de soquetes e catraca reversível com maleta.","R$ 25,69","https://s.shopee.com.br/9pgYqSVPst?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Kit de Ferramentas 37-94 Peças Profissional Chave Combinada e Catraca","Maleta profissional com chaves combinadas, soquetes e catraca.","R$ 59,99 - R$ 195,98","https://s.shopee.com.br/LpTXN0gt5?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Jogo de Brocas, Bits e Buchas c/ 300 Peças + Maleta MTX 725779","Kit completo MTX com 300 peças para concreto, madeira e metal.","R$ 42,90","https://s.shopee.com.br/40iltwd5jb?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Jogo De Bits Para Parafusadeira Aço Com 98 Peças Magnético","Estojo com 98 ponteiras/bits magnéticos em aço.","R$ 44,99","https://s.shopee.com.br/907Rr15Hlj?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Kit Jogo Bits Soquete 9/14 Peças Canhão 5 a 13mm","Soquetes canhão magnéticos de 5mm a 13mm para parafusadeira.","R$ 12,50 - R$ 17,68","https://s.shopee.com.br/3qPLhZWxFk?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Jogo Chave Combinada Boca Estrela 12 Peças Aço Carbono","Kit com 12 chaves combinadas boca e estrela em aço carbono.","R$ 44,99 - R$ 49,99","https://s.shopee.com.br/9fN8eejrFk?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Jogo Chave Combinada Boca Estrela 12 Peças Chave Fixa Estrela","Jogo de 12 chaves fixas/estrela para oficina e manutenção.","R$ 29,99 - R$ 199,99","https://s.shopee.com.br/8VBBGZZU60?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Chave Biela L 8MM até 19MM Aço Carbono Unidade ou Kit","Chave tipo L vazada em aço carbono de 8mm a 19mm.","R$ 29,80 - R$ 118,90","https://s.shopee.com.br/5LE9UcFA2x?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Kit Jogo Chave Fenda E Phillips 10 Peças","Conjunto com 10 chaves de fenda e Phillips para uso geral.","R$ 49,90","https://s.shopee.com.br/2qWoWTVNYL?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Jogo De Chaves De Fenda E Philips Com 6 Peças Cabo Emborrachado","Jogo com 6 chaves em aço com cabo emborrachado anatômico.","R$ 21,99","https://s.shopee.com.br/5AujIfSuL4?share_channel_code=1"],
+      ["Ferramentas & Máquinas","Shopee","Jogo Flange Para Esmerilhadeira 2 Peças 4.1/2, 7 e 9 Pol","Par de flanges/porcas de aperto para esmerilhadeira angular.","R$ 27,99 - R$ 28,99","https://s.shopee.com.br/5AujIZEDM2?share_channel_code=1"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Whey Protein Adaptogen Science Tasty Gourmet 3w 900g","Proteína concentrada, isolada e hidrolisada 3W sabor original.","R$ 198,63","https://meli.la/2Hg62kv"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Daily Whey Protein 800g Growth Supplements","Suplemento proteico diário Growth Supplements 800g.","R$ 102,90","https://meli.la/1FP7Uoe"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Blend Vegan (Proteína Vegana) 1kg Growth Supplements Chocolate","Proteína vegetal em pó 1kg sabor chocolate Growth.","R$ 91,90","https://meli.la/23dobpL"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Suplemento Ensure com Proteína Chocolate 400g","Suplemento nutricional completo com vitaminas e proteínas.","R$ 113,30","https://meli.la/26F1NQG"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Suplemento Ensure com Vitaminas e Proteína Banana 400g","Suplemento nutricional completo sabor banana 400g.","R$ 95,90","https://meli.la/1uLd87B"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Nutra Senior Adulto 50+ Complemento Alimentar 400g","Complemento alimentar com vitaminas e minerais para adultos 50+.","R$ 57,90","https://meli.la/1XhyAoW"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Leite Em Pó Ninho Nestlé Adulto Lata 350g","Leite em pó Ninho fortificado lata 350g.","R$ 44,50","https://meli.la/2Z9oyRm"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Complemento Alimentar Sustagen Kids Chocolate 700g Sachê","Confira preço e disponibilidade na página oficial do Mercado Livre.","Consulte na loja","https://www.mercadolivre.com.br/complemento-alimentar-sustagen-kids-chocolate-700g-sache/p/MLB35743545?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3695086681#origin=share&sid=share&wid=MLB3695086681"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Composto Lácteo Ninho Fases 3 800g","Confira preço e disponibilidade na página oficial do Mercado Livre.","Consulte na loja","https://www.mercadolivre.com.br/composto-lacteo-ninho-fases-3-800g/p/MLB14908607?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3284351625#origin=share&sid=share&wid=MLB3284351625"],
+      ["Vitaminas, Proteínas & Fórmulas","Mercado Livre","Composto Lácteo Ninho Fases 3 400g","Confira preço e disponibilidade na página oficial do Mercado Livre.","Consulte na loja","https://www.mercadolivre.com.br/composto-lacteo-ninho-fases-3-400g/p/MLB13539926?virtual_store_id=MLB1&pdp_filters=item_id%3AMLB3285037469#origin=share&sid=share&wid=MLB3285037469"],
+      ["Vitaminas, Proteínas & Fórmulas","Shopee","Protetor Solar Facial com Cor Toque Seco FPS 50 Sunless","Alta proteção solar facial toque seco com efeito natural.","R$ 32,99 - R$ 36,99","https://s.shopee.com.br/9pgYlSOa1E?share_channel_code=1"],
+      ["Vitaminas, Proteínas & Fórmulas","Shopee","Kit Protetor Solar 50 FPS 200ml + 100ml - Nivea Sun","Kit Nivea Sun FPS 50 corpo e rosto (200ml + 100ml).","R$ 64,00","https://s.shopee.com.br/1Li0dvWRo8?share_channel_code=1"],
+      ["Roupas, Kimonos & Treino","Mercado Livre","Kimono De Jiu-jitsu Adulto Trançado","Kimono trançado adulto reforçado para treinos e competições.","R$ 290,79","https://meli.la/1ZsLidb"],
+      ["Roupas, Kimonos & Treino","Mercado Livre","Kit 4 Shorts 2 Em 1 Duplo Dryfit Masculino Compressão","Shorts duplo com bermuda interna de compressão para treino.","R$ 88,34","https://meli.la/143JvtU"],
+      ["Roupas, Kimonos & Treino","Mercado Livre","Kit 4 Camisetas Masculina Dry Fit Ultra Leve Academia","Camisetas leves de secagem rápida para academia e artes marciais.","R$ 73,00","https://meli.la/32Pa8LV"],
+      ["Roupas, Kimonos & Treino","Mercado Livre","Kit 3 Camisetas Masculina PV Malha Fria Camisa Básica","Camisetas básicas em malha fria PV confortáveis para o dia a dia.","R$ 52,79","https://meli.la/2DGbMSp"],
+      ["Roupas, Kimonos & Treino","Mercado Livre","Kit 5 Cuecas Masculinas Dry Fit Lisas Microfibra","Kit com 5 cuecas em microfibra dry fit respirável.","R$ 54,15","https://meli.la/31GD8Pj"],
+      ["Roupas, Kimonos & Treino","Mercado Livre","Mochila Saco Impermeável Esportiva Academia Praia Sacochila","Sacochila esportiva impermeável para levar equipamentos.","R$ 34,90","https://meli.la/2BbFwHH"],
+      ["Utilidades & Lazer","Shopee","Caixa Térmica 32 Litros Cabe 45 Latas Air Flow - Termolar","Caixa térmica Termolar 32L com alça e alta conservação térmica.","R$ 129,99","https://s.shopee.com.br/7VIe1Uo9uF?share_channel_code=1"],
+      ["Utilidades & Lazer","Shopee","Caixa Térmica Mor Cooler Para Gelo Bebidas Praia","Cooler térmico Mor para praia, viagens e bebidas geladas.","R$ 49,90 - R$ 134,90","https://s.shopee.com.br/5VXZdv6Tib?share_channel_code=1"],
+      ["Utilidades & Lazer","Shopee","Tenda Toldo Impermeável Portátil 3x4,5m Camping Praia","Tenda toldo portátil 3x4,5m à prova de chuva e vento.","R$ 157,00","https://s.shopee.com.br/4Vf4Gv8oqF?share_channel_code=1"],
+      ["Utilidades & Lazer","Shopee","Tenda Gazebo 300x300x200cm Barraca Portátil Praia","Gazebo portátil 3x3m resistente ao vento para praia e camping.","R$ 369,00","https://s.shopee.com.br/AAJR1R2QBm?share_channel_code=1"],
+      ["Utilidades & Lazer","Shopee","Tenda Gazebo Barraca Camping 4,5x4,5m Impermeável FORESTDOG","Tenda gazebo ampla 4,5x4,5m impermeável 210D para área externa.","R$ 289,00","https://s.shopee.com.br/4B2DsVaAz7?share_channel_code=1"],
+      ["Utilidades & Lazer","Shopee","Colchão Inflável Solteiro Portátil Uso Doméstico e Emergência","Colchão inflável solteiro leve e prático (bomba vendida à parte).","R$ 
