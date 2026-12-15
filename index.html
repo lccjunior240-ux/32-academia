@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1.0"/><title>Links de Compras — Vitrine Oficial</title>
 <style>
-:root{--bg:#ebebeb;--header:#ffe600;--navy:#0f172a;--card:#fff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--accent:#3483fa;--accent-hover:#2968c8;--shopee:#ee4d2d;--ml:#ffe600;--temu:#fb7701;--shein:#111827;--amazon:#232f3e;--whats:#22c55e}
+:root{--bg:#ebebeb;--header:#ffe600;--navy:#0f172a;--card:#fff;--border:#e2e8f0;--text:#1e293b;--muted:#64748b;--accent:#3483fa;--accent-hover:#2968c8;--shopee:#ee4d2d;--ml:#ffe600;--whats:#22c55e}
 *{box-sizing:border-box;margin:0;padding:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
 body{background:var(--bg);color:var(--text);padding-bottom:110px;line-height:1.4}
 header{background:var(--header);color:var(--navy);text-align:center;padding:20px 16px 22px;border-bottom:4px solid var(--navy);box-shadow:0 2px 6px rgba(0,0,0,.08)}
@@ -26,14 +26,12 @@ header p{font-size:.92rem;color:var(--text);font-weight:600;margin-top:6px}
 .grid{display:grid;grid-template-columns:1fr;gap:12px}
 @media(min-width:520px){.grid{grid-template-columns:1fr 1fr}}
 .card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:15px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+.card-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:10px;background:#f1f5f9;margin-bottom:12px;display:block}
 .badges{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .badge-nicho{font-size:.74rem;font-weight:700;color:#334155;background:#f1f5f9;padding:4px 9px;border-radius:6px}
 .badge-loja{font-size:.74rem;font-weight:800;padding:4px 9px;border-radius:6px}
 .loja-Shopee{background:var(--shopee);color:#fff}
 .loja-MercadoLivre{background:var(--ml);color:var(--text);border:1px solid #eab308}
-.loja-Temu{background:var(--temu);color:#fff}
-.loja-Shein{background:var(--shein);color:#fff}
-.loja-Amazon{background:var(--amazon);color:#ff9900}
 .card h2{font-size:1.02rem;font-weight:700;color:var(--navy);margin-top:10px}
 .card .desc{font-size:.85rem;color:var(--muted);margin-top:4px}
 .price{font-size:1.25rem;font-weight:800;color:var(--navy);margin-top:8px}
@@ -45,7 +43,7 @@ header p{font-size:.92rem;color:var(--text);font-weight:600;margin-top:6px}
 </style>
 </head>
 <body>
-<header><h1>Links de Compras</h1><p>Mercado Livre, Shopee, Shein, Temu e Amazon</p></header>
+<header><h1>Links de Compras</h1><p>Mercado Livre e Shopee</p></header>
 <div class="container">
 <div class="search-wrap"><input type="text" id="busca" class="search-box" placeholder="Buscar plus size, chinelo, tênis, cadeira, ferramenta, whey..." autocomplete="off"/><button type="button" id="limparBusca" class="clear-btn">Limpar</button></div>
 <div class="filter-label">Filtrar por Seção</div>
@@ -63,16 +61,23 @@ header p{font-size:.92rem;color:var(--text);font-weight:600;margin-top:6px}
 <button class="chip active" data-loja="Todas">Todas</button>
 <button class="chip" data-loja="Mercado Livre">Mercado Livre</button>
 <button class="chip" data-loja="Shopee">Shopee</button>
-<button class="chip" data-loja="Shein">Shein</button>
-<button class="chip" data-loja="Temu">Temu</button>
-<button class="chip" data-loja="Amazon">Amazon</button>
 </div>
 <div id="listaProdutos"></div>
-<p class="disclosure">Como afiliado Mercado Livre, Shopee, Shein, Temu e Amazon, posso receber comissão por compras qualificadas sem custo extra para você.</p>
+<p class="disclosure">Como afiliado Mercado Livre e Shopee, posso receber comissão por compras qualificadas sem custo extra para você. Preços podem mudar: confira o valor final na loja.</p>
 </div>
 <a class="whats-float" href="https://wa.me/5553991357231?text=Ol%C3%A1!%20Vi%20sua%20vitrine%20e%20procuro%20um%20produto%20espec%C3%ADfico." target="_blank" rel="noopener">Não achou o que procura? Peça o link no WhatsApp</a>
 <script>
 const ordemSecoes=["Moda Feminina, Plus Size & Praia","Chinelos, Tênis & Calçados","Utilidades, Praia & Lazer","Ferramentas & Máquinas","Vitaminas, Proteínas & Fórmulas","Roupas, Kimonos & Treino"];
+/*
+COMO COLOCAR FOTO EM UM PRODUTO (passo a passo):
+1. Suba a foto do produto para uma pasta chamada "imagens", dentro do mesmo projeto desta página.
+2. Use um nome de arquivo simples, sem espaço e sem acento. Exemplo: tenis-meia.jpg
+3. Na linha do produto, aqui na lista abaixo, acrescente o caminho da foto depois do link de afiliado, como um item a mais, separado por vírgula.
+   Exemplo de linha com foto:
+   ["Chinelos, Tênis & Calçados","Shopee","Tênis Meia","Descrição do produto.","R$ 39,90","https://link-do-produto","imagens/tenis-meia.jpg"]
+4. Salve e abra a página para conferir. Se a foto não carregar, ela some sozinha e o produto continua aparecendo normalmente.
+Produto sem foto é só deixar a linha como está hoje, sem esse item a mais.
+*/
 const produtos=[
 ["Moda Feminina, Plus Size & Praia","Mercado Livre","Saída De Praia Plus Size Saída De Banho Grande Moda Plus","Saída de praia leve e confortável modelagem ampla plus size.","R$ 42,78","https://meli.la/2vrSv9R"],
 ["Moda Feminina, Plus Size & Praia","Mercado Livre","Blusa Chique Plus Size Gola Degagê Noite Envio Em 24 Hs","Blusa feminina elegante plus size com gola degagê.","R$ 69,90","https://meli.la/1WVDPkz"],
@@ -169,7 +174,7 @@ const secs=nichoAtivo==="Todos"?ordemSecoes:[nichoAtivo];
 containerLista.innerHTML=secs.map(sec=>{
 const itens=filtrados.filter(i=>i[0]===sec);
 if(!itens.length)return"";
-return `<section class="secao-bloco"><div class="secao-titulo"><span>${sec}</span><span class="secao-qtd">${itens.length} ${itens.length===1?"item":"itens"}</span></div><div class="grid">${itens.map(([n,l,nome,desc,preco,link])=>`<article class="card"><div><div class="badges"><span class="badge-nicho">${n}</span><span class="badge-loja loja-${l.replace(/\s+/g,"")}">${l}</span></div><h2>${nome}</h2><p class="desc">${desc}</p><div class="price">${preco}</div></div><a class="btn-buy" href="${link}" target="_blank" rel="noopener sponsored">Comprar na ${l}</a></article>`).join("")}</div></section>`;
+return `<section class="secao-bloco"><div class="secao-titulo"><span>${sec}</span><span class="secao-qtd">${itens.length} ${itens.length===1?"item":"itens"}</span></div><div class="grid">${itens.map(([n,l,nome,desc,preco,link,foto])=>`<article class="card">${foto?`<img class="card-img" src="${foto}" alt="${nome}" loading="lazy" onerror="this.remove()">`:""}<div><div class="badges"><span class="badge-nicho">${n}</span><span class="badge-loja loja-${l.replace(/\s+/g,"")}">${l}</span></div><h2>${nome}</h2><p class="desc">${desc}</p><div class="price">${preco}</div></div><a class="btn-buy" href="${link}" target="_blank" rel="noopener sponsored">Comprar ${l==="Mercado Livre"?"no":"na"} ${l}</a></article>`).join("")}</div></section>`;
 }).join("");
 }
 document.querySelectorAll("#filtrosNicho .chip").forEach(btn=>btn.addEventListener("click",()=>{document.querySelectorAll("#filtrosNicho .chip").forEach(b=>b.classList.remove("active"));btn.classList.add("active");nichoAtivo=btn.dataset.nicho;renderizar()}));
